@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio del Sistema Musculoesquelético</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            background-color: var(--secondary-color);
+            padding: 0.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 10px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .section h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .topic-card {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .topic-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .topic-content {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .topic-card.active .topic-content {
+            display: block;
+        }
+        
+        .topic-card.active {
+            border-left-color: var(--accent-color);
+        }
+        
+        .quiz-container {
+            background-color: var(--light-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .options {
+            margin-top: 10px;
+        }
+        
+        .option {
+            margin: 8px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .option.selected {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .option.correct {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .option.incorrect {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .result.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+        
+        .result.error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: var(--accent-color);
+        }
+        
+        .study-mode {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .flashcard {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            perspective: 1000px;
+        }
+        
+        .flashcard-content {
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+        
+        .flashcard.flipped .flashcard-content {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+        }
+        
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .topic-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistema Musculoesquelético - Guía de Estudio</h1>
+        <p>Material de repaso para el 2do Parcial</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#columna-cervical">Columna Cervical</a></li>
+            <li><a href="#caja-toracica">Caja Torácica</a></li>
+            <li><a href="#columna-lumbar">Columna Lumbar</a></li>
+            <li><a href="#ligamentos">Ligamentos</a></li>
+            <li><a href="#cintura-escapular">Cintura Escapular</a></li>
+            <li><a href="#biomecanica">Biomecánica</a></li>
+            <li><a href="#preguntas">Cuestionario</a></li>
+            <li><a href="#estudio">Modo Estudio</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <!-- Sección de Columna Cervical -->
+        <section id="columna-cervical" class="section">
+            <h2>Columna Cervical</h2>
+            <p>La columna cervical está formada por 7 vértebras (C1 a C7) que permiten gran movilidad del cuello y cabeza.</p>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>Vértebras Cervicales</h3>
+                    <div class="topic-content">
+                        <p><strong>C1 (Atlas):</strong> No tiene cuerpo vertebral, sostiene la cabeza.</p>
+                        <p><strong>C2 (Axis):</strong> Posee la apófisis odontoides que permite la rotación.</p>
+                        <p><strong>C3-C7:</strong> Vértebras típicas con cuerpo pequeño y forámenes transversos.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Articulaciones Cervicales</h3>
+                    <div class="topic-content">
+                        <p><strong>Atlantooccipital:</strong> Entre occipital y atlas - permite flexión/extensión ("sí").</p>
+                        <p><strong>Atlantoaxoidea:</strong> Entre atlas y axis - permite rotación ("no").</p>
+                        <p><strong>Intervertebrales y cigapofisarias:</strong> Permiten flexión, extensión, inclinación y rotación.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Músculos del Cuello</h3>
+                    <div class="topic-content">
+                        <p><strong>Superficiales:</strong> Esternocleidomastoideo y trapecio.</p>
+                        <p><strong>Profundos anteriores:</strong> Escalenos, largo del cuello y largo de la cabeza.</p>
+                        <p><strong>Profundos posteriores:</strong> Esplenio, semiespinoso y multífidos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Caja Torácica -->
+        <section id="caja-toracica" class="section">
+            <h2>Caja Torácica</h2>
+            <p>Estructura ósea que protege órganos vitales y participa en la respiración.</p>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>Componentes</h3>
+                    <div class="topic-content">
+                        <p><strong>Columna torácica:</strong> 12 vértebras (T1-T12) que se articulan con las costillas.</p>
+                        <p><strong>Costillas:</strong> 12 pares (verdaderas 1-7, falsas 8-10, flotantes 11-12).</p>
+                        <p><strong>Esternón:</strong> Manubrio, cuerpo y apófisis xifoides.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Músculos Respiratorios</h3>
+                    <div class="topic-content">
+                        <p><strong>Intercostales externos:</strong> Elevan costillas durante la inspiración.</p>
+                        <p><strong>Intercostales internos:</strong> Bajan costillas durante la espiración.</p>
+                        <p><strong>Diafragma:</strong> Principal músculo respiratorio.</p>
+                        <p><strong>Asistentes:</strong> Serratos, pectorales y escalenos.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Articulaciones Costales</h3>
+                    <div class="topic-content">
+                        <p><strong>Costovertebral:</strong> Entre cabeza de costilla y cuerpos vertebrales.</p>
+                        <p><strong>Costotransversa:</strong> Entre tubérculo de costilla y apófisis transversa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Columna Lumbar -->
+        <section id="columna-lumbar" class="section">
+            <h2>Columna Lumbar</h2>
+            <p>Vértebras grandes y resistentes diseñadas para soportar el peso del cuerpo.</p>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>Músculos Paravertebrales</h3>
+                    <div class="topic-content">
+                        <p><strong>Erector de la columna:</strong> Iliocostal, longísimo y espinoso.</p>
+                        <p><strong>Multífidos y rotadores:</strong> Estabilidad y rotación del tronco.</p>
+                        <p><strong>Cuadrado lumbar:</strong> Inclinación lateral del tronco.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Músculos Abdominales</h3>
+                    <div class="topic-content">
+                        <p><strong>Recto del abdomen:</strong> Flexiona el tronco.</p>
+                        <p><strong>Oblicuos interno y externo:</strong> Rotación e inclinación.</p>
+                        <p><strong>Transverso del abdomen:</strong> Compresión y estabilización.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Ligamentos -->
+        <section id="ligamentos" class="section">
+            <h2>Ligamentos de la Columna Vertebral</h2>
+            <p>Estructuras fibrosas que proporcionan estabilidad y limitan el movimiento excesivo.</p>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>Ligamentos Longitudinales</h3>
+                    <div class="topic-content">
+                        <p><strong>Longitudinal anterior:</strong> Recorre parte anterior de cuerpos vertebrales, limita hiperextensión.</p>
+                        <p><strong>Longitudinal posterior:</strong> Dentro del canal vertebral, limita flexión.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Ligamentos Intervertebrales</h3>
+                    <div class="topic-content">
+                        <p><strong>Amarillos:</strong> Entre láminas vertebrales, elásticos, mantienen postura erecta.</p>
+                        <p><strong>Interespinosos y supraespinoso:</strong> Unen apófisis espinosas, limitan flexión.</p>
+                        <p><strong>Nucal:</strong> En región cervical, sostiene la cabeza.</p>
+                        <p><strong>Intertransversos:</strong> Limitan inclinación lateral.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Cintura Escapular -->
+        <section id="cintura-escapular" class="section">
+            <h2>Cintura Escapular</h2>
+            <p>Conecta el miembro superior con el esqueleto axial.</p>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>Huesos</h3>
+                    <div class="topic-content">
+                        <p><strong>Escápula:</strong> Hueso plano triangular con espina, acromion, coracoides y cavidad glenoidea.</p>
+                        <p><strong>Clavícula:</strong> Hueso en forma de "S" que une esternón con acromion.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Articulaciones</h3>
+                    <div class="topic-content">
+                        <p><strong>Esternoclavicular:</strong> Elevación, depresión y rotación.</p>
+                        <p><strong>Acromioclavicular:</strong> Pequeños deslizamientos.</p>
+                        <p><strong>Escapulotorácica:</strong> Deslizamiento de escápula (articulación falsa).</p>
+                        <p><strong>Glenohumeral:</strong> Gran movilidad, poca estabilidad.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Músculos</h3>
+                    <div class="topic-content">
+                        <p><strong>Trapecio:</strong> Eleva, retrae y rota escápula.</p>
+                        <p><strong>Romboides y elevador:</strong> Elevan y retraen escápula.</p>
+                        <p><strong>Serrato anterior:</strong> Protrae y rota hacia arriba.</p>
+                        <p><strong>Pectoral menor:</strong> Desciende y protrae.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Manguito Rotador</h3>
+                    <div class="topic-content">
+                        <p><strong>Supraespinoso:</strong> Inicia abducción.</p>
+                        <p><strong>Infraespinoso y redondo menor:</strong> Rotación externa.</p>
+                        <p><strong>Subescapular:</strong> Rotación interna.</p>
+                        <p>Estabilizan cabeza humeral en cavidad glenoidea.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Biomecánica -->
+        <section id="biomecanica" class="section">
+            <h2>Biomecánica</h2>
+            <p>Estudio de las fuerzas y movimientos en el cuerpo humano.</p>
+            
+            <div class="topic-grid">
+                <div class="topic-card">
+                    <h3>Cinemática</h3>
+                    <div class="topic-content">
+                        <p><strong>Osteocinemática:</strong> Movimientos visibles (flexión, extensión, etc.).</p>
+                        <p><strong>Artrocinemática:</strong> Movimientos dentro de articulaciones (rodamiento, deslizamiento).</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Palancas Corporales</h3>
+                    <div class="topic-content">
+                        <p><strong>Primer orden:</strong> Punto de apoyo entre fuerza y resistencia (cuello).</p>
+                        <p><strong>Segundo orden:</strong> Resistencia entre fuerza y apoyo (ponerse de puntas).</p>
+                        <p><strong>Tercer orden:</strong> Fuerza entre apoyo y resistencia (flexión de codo).</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Fuerzas y Torque</h3>
+                    <div class="topic-content">
+                        <p><strong>Fuerza:</strong> Empuje o tracción que produce movimiento.</p>
+                        <p><strong>Torque:</strong> Fuerza × brazo de palanca.</p>
+                        <p><strong>Equilibrio:</strong> Suma de fuerzas y momentos = 0.</p>
+                    </div>
+                </div>
+                
+                <div class="topic-card">
+                    <h3>Leyes de Newton</h3>
+                    <div class="topic-content">
+                        <p><strong>1ª Ley (Inercia):</strong> Cuerpo en reposo/movimiento permanece así sin fuerza externa.</p>
+                        <p><strong>2ª Ley (F = m × a):</strong> Fuerza = masa × aceleración.</p>
+                        <p><strong>3ª Ley (Acción-Reacción):</strong> Toda acción tiene reacción igual y opuesta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Cuestionario -->
+        <section id="preguntas" class="section">
+            <h2>Cuestionario de Práctica</h2>
+            <p>Pon a prueba tus conocimientos con estas preguntas.</p>
+            
+            <div class="quiz-container">
+                <div id="quiz-questions">
+                    <!-- Las preguntas se cargarán aquí mediante JavaScript -->
+                </div>
+                
+                <button id="submit-quiz" class="btn btn-accent">Verificar Respuestas</button>
+                <div id="quiz-result" class="result"></div>
+            </div>
+        </section>
+        
+        <!-- Sección de Modo Estudio -->
+        <section id="estudio" class="section">
+            <h2>Modo Estudio</h2>
+            <p>Practica con tarjetas de estudio interactivas.</p>
+            
+            <div class="study-mode" id="study-mode">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-content">
+                        <div class="flashcard-front">
+                            <h3 id="card-front">Pregunta</h3>
+                        </div>
+                        <div class="flashcard-back">
+                            <p id="card-back">Respuesta</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button id="prev-card" class="btn">Anterior</button>
+                    <button id="flip-card" class="btn btn-accent">Voltear</button>
+                    <button id="next-card" class="btn">Siguiente</button>
+                </div>
+                
+                <div class="progress">
+                    <p id="card-progress">Tarjeta 1 de 10</p>
+                </div>
+            </div>
+            
+            <button id="start-study" class="btn btn-success">Iniciar Modo Estudio</button>
+        </section>
+    </div>
+    
+    <footer>
+        <p>Guía de Estudio - Sistema Musculoesquelético</p>
+        <p>Basado en los materiales proporcionados</p>
+    </footer>
+
+    <script>
+        // Datos para las tarjetas de estudio
+        const studyCards = [
+            {
+                front: "¿Cuántas vértebras tiene la columna cervical?",
+                back: "7 vértebras (C1 a C7)"
+            },
+            {
+                front: "¿Qué vértebra permite el movimiento de rotación del cuello (decir 'no')?",
+                back: "Axis (C2)"
+            },
+            {
+                front: "¿Qué ligamento limita la hiperextensión de la columna vertebral?",
+                back: "Ligamento longitudinal anterior"
+            },
+            {
+                front: "¿Qué huesos forman la cintura escapular?",
+                back: "Escápula y clavícula"
+            },
+            {
+                front: "¿Cuál es el principal músculo de la respiración?",
+                back: "Diafragma"
+            },
+            {
+                front: "¿Qué músculo inicia la abducción del brazo?",
+                back: "Supraespinoso"
+            },
+            {
+                front: "¿Qué tipo de palanca es aquella donde el punto de apoyo se encuentra entre la fuerza y la resistencia?",
+                back: "Primer orden"
+            },
+            {
+                front: "¿Qué estructura ósea se articula con la cavidad glenoidea?",
+                back: "Cabeza del húmero"
+            },
+            {
+                front: "¿Qué ley de Newton explica que a toda acción corresponde una reacción igual y opuesta?",
+                back: "Tercera ley"
+            },
+            {
+                front: "¿Qué tipo de movimiento corresponde a un rodamiento o deslizamiento dentro de la articulación?",
+                back: "Artrocinemático"
+            }
+        ];
+
+        // Preguntas del cuestionario
+        const quizQuestions = [
+            {
+                question: "¿Cuántas vértebras tiene la columna cervical?",
+                options: ["5", "7", "12", "10"],
+                correct: 1
+            },
+            {
+                question: "¿Qué vértebra permite el movimiento de rotación del cuello (decir 'no')?",
+                options: ["Atlas", "Axis", "C3", "C7"],
+                correct: 1
+            },
+            {
+                question: "¿Qué ligamento limita la hiperextensión de la columna vertebral?",
+                options: [
+                    "Ligamento longitudinal posterior",
+                    "Ligamento amarillo",
+                    "Ligamento longitudinal anterior",
+                    "Ligamento interespinoso"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué huesos forman la cintura escapular?",
+                options: [
+                    "Esternón y costillas",
+                    "Escápula y clavícula",
+                    "Clavícula y húmero",
+                    "Húmero y esternón"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es el principal músculo de la respiración?",
+                options: [
+                    "Intercostal externo",
+                    "Serrato anterior",
+                    "Diafragma",
+                    "Pectoral menor"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué músculo inicia la abducción del brazo?",
+                options: [
+                    "Deltoides",
+                    "Supraespinoso",
+                    "Infraespinoso",
+                    "Subescapular"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué músculo es responsable de la rotación interna del brazo?",
+                options: [
+                    "Infraespinoso",
+                    "Redondo menor",
+                    "Subescapular",
+                    "Deltoides posterior"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Cuál de los siguientes músculos pertenece al manguito rotador?",
+                options: [
+                    "Deltoides",
+                    "Supraespinoso",
+                    "Pectoral mayor",
+                    "Dorsal ancho"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué tipo de palanca es aquella donde el punto de apoyo se encuentra entre la fuerza y la resistencia?",
+                options: [
+                    "Primer orden",
+                    "Segundo orden",
+                    "Tercer orden",
+                    "Cuarto orden"
+                ],
+                correct: 0
+            },
+            {
+                question: "¿Qué estructura ósea se articula con la cavidad glenoidea?",
+                options: [
+                    "Clavícula",
+                    "Cabeza del húmero",
+                    "Acromion",
+                    "Apófisis coracoides"
+                ],
+                correct: 1
+            }
+        ];
+
+        // Variables globales
+        let currentCardIndex = 0;
+        let selectedOptions = [];
+
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hacer las tarjetas de temas interactivas
+            const topicCards = document.querySelectorAll('.topic-card');
+            topicCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Inicializar el cuestionario
+            initQuiz();
+            
+            // Configurar el modo de estudio
+            setupStudyMode();
+            
+            // Configurar navegación suave
+            setupSmoothScroll();
+        });
+
+        // Función para inicializar el cuestionario
+        function initQuiz() {
+            const quizContainer = document.getElementById('quiz-questions');
+            
+            quizQuestions.forEach((question, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'question';
+                
+                questionElement.innerHTML = `
+                    <h3>${index + 1}. ${question.question}</h3>
+                    <div class="options">
+                        ${question.options.map((option, optIndex) => `
+                            <div class="option" data-question="${index}" data-option="${optIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                quizContainer.appendChild(questionElement);
+                
+                // Inicializar array de opciones seleccionadas
+                selectedOptions[index] = -1;
+            });
+            
+            // Configurar eventos para las opciones
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const questionIndex = parseInt(this.getAttribute('data-question'));
+                    const optionIndex = parseInt(this.getAttribute('data-option'));
+                    
+                    // Deseleccionar otras opciones de la misma pregunta
+                    const options = document.querySelectorAll(`.option[data-question="${questionIndex}"]`);
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Seleccionar la opción actual
+                    this.classList.add('selected');
+                    
+                    // Guardar la selección
+                    selectedOptions[questionIndex] = optionIndex;
+                });
+            });
+            
+            // Configurar el botón de enviar
+            document.getElementById('submit-quiz').addEventListener('click', checkQuizAnswers);
+        }
+
+        // Función para verificar las respuestas del cuestionario
+        function checkQuizAnswers() {
+            let correctCount = 0;
+            
+            quizQuestions.forEach((question, index) => {
+                const options = document.querySelectorAll(`.option[data-question="${index}"]`);
+                
+                if (selectedOptions[index] === question.correct) {
+                    correctCount++;
+                    options[selectedOptions[index]].classList.add('correct');
+                } else {
+                    if (selectedOptions[index] !== -1) {
+                        options[selectedOptions[index]].classList.add('incorrect');
+                    }
+                    options[question.correct].classList.add('correct');
+                }
+            });
+            
+            const resultElement = document.getElementById('quiz-result');
+            const percentage = (correctCount / quizQuestions.length) * 100;
+            
+            resultElement.textContent = `Obtuviste ${correctCount} de ${quizQuestions.length} correctas (${percentage.toFixed(1)}%)`;
+            
+            if (percentage >= 70) {
+                resultElement.className = 'result success';
+            } else {
+                resultElement.className = 'result error';
+            }
+        }
+
+        // Función para configurar el modo de estudio
+        function setupStudyMode() {
+            const startButton = document.getElementById('start-study');
+            const studyMode = document.getElementById('study-mode');
+            const flashcard = document.getElementById('flashcard');
+            const cardFront = document.getElementById('card-front');
+            const cardBack = document.getElementById('card-back');
+            const prevButton = document.getElementById('prev-card');
+            const flipButton = document.getElementById('flip-card');
+            const nextButton = document.getElementById('next-card');
+            const progressElement = document.getElementById('card-progress');
+            
+            startButton.addEventListener('click', function() {
+                studyMode.style.display = 'block';
+                startButton.style.display = 'none';
+                showCard(currentCardIndex);
+            });
+            
+            flipButton.addEventListener('click', function() {
+                flashcard.classList.toggle('flipped');
+            });
+            
+            prevButton.addEventListener('click', function() {
+                if (currentCardIndex > 0) {
+                    currentCardIndex--;
+                    showCard(currentCardIndex);
+                    flashcard.classList.remove('flipped');
+                }
+            });
+            
+            nextButton.addEventListener('click', function() {
+                if (currentCardIndex < studyCards.length - 1) {
+                    currentCardIndex++;
+                    showCard(currentCardIndex);
+                    flashcard.classList.remove('flipped');
+                }
+            });
+            
+            function showCard(index) {
+                cardFront.textContent = studyCards[index].front;
+                cardBack.textContent = studyCards[index].back;
+                progressElement.textContent = `Tarjeta ${index + 1} de ${studyCards.length}`;
+            }
+        }
+
+        // Función para configurar el desplazamiento suave
+        function setupSmoothScroll() {
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 60,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        }
+    </script>
+</body>
+</html>
